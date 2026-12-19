@@ -892,6 +892,7 @@ export async function main(cliArgs: string[], options?: MainOptions) {
 			modelPatterns && modelPatterns.length > 0
 				? await resolveModelScopeWithDiagnostics(modelPatterns, modelRuntime, {
 						signal: AbortSignal.timeout(15_000),
+						quietNoMatch: settingsManager.getWarnings().modelScope === false,
 					})
 				: { scopedModels: [], diagnostics: [] };
 		// Returned as diagnostics instead of printed: this factory runs again on /new, /resume and /fork,

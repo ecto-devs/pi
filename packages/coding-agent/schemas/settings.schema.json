@@ -618,6 +618,10 @@
         "anthropicExtraUsage": {
           "type": "boolean",
           "default": true
+        },
+        "modelScope": {
+          "type": "boolean",
+          "default": true
         }
       }
     },

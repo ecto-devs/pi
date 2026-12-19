@@ -52,6 +52,7 @@ export const SETTINGS_DEFAULTS = {
 	},
 	warnings: {
 		anthropicExtraUsage: true,
+		modelScope: true,
 	},
 	notices: {
 		cacheMisses: false,

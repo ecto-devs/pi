@@ -157,6 +157,11 @@ const WARNING_TOGGLES: readonly ToggleSetting<keyof WarningSettings>[] = [
 		label: "Anthropic extra usage",
 		description: "Warn when Anthropic subscription auth may use paid extra usage",
 	},
+	{
+		key: "modelScope",
+		label: "Model scope",
+		description: "Warn when an enabledModels/--models pattern matches no available model",
+	},
 ];
 
 const NOTICE_TOGGLES: readonly ToggleSetting<keyof NoticeSettings>[] = [

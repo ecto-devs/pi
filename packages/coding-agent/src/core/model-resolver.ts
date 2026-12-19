@@ -336,6 +336,7 @@ export interface ResolveModelScopeResult {
 export function resolveModelScopeFromModels(
 	patterns: string[],
 	models: readonly Model<Api>[],
+	options?: { quietNoMatch?: boolean },
 ): ResolveModelScopeResult {
 	const scopedModels: ScopedModel[] = [];
 	const diagnostics: ModelScopeDiagnostic[] = [];
@@ -344,8 +345,10 @@ export function resolveModelScopeFromModels(
 			scopedModels.push({ model, thinkingLevel });
 		}
 	};
-	const noMatch = (pattern: string) =>
+	const noMatch = (pattern: string) => {
+		if (options?.quietNoMatch) return;
 		diagnostics.push({ type: "warning", code: "no-match", message: `No models match pattern "${pattern}"`, pattern });
+	};
 	const ambiguous = (pattern: string, candidates: readonly Model<Api>[]) => {
 		const providers = [...new Set(candidates.map((m) => m.provider))].sort((a, b) => a.localeCompare(b));
 		diagnostics.push({
@@ -412,9 +415,12 @@ export function resolveModelScopeFromModels(
 export async function resolveModelScopeWithDiagnostics(
 	patterns: string[],
 	modelRuntime: ModelRuntime,
-	options?: AuthOperationOptions,
+	options?: AuthOperationOptions & { quietNoMatch?: boolean },
 ): Promise<ResolveModelScopeResult> {
-	return resolveModelScopeFromModels(patterns, await modelRuntime.getAvailable(undefined, options));
+	const { quietNoMatch, ...authOptions } = options ?? {};
+	return resolveModelScopeFromModels(patterns, await modelRuntime.getAvailable(undefined, authOptions), {
+		quietNoMatch,
+	});
 }
 
 export interface ResolveCliModelResult {

@@ -391,6 +391,21 @@ describe("resolveModelScopeWithDiagnostics", () => {
 		}
 	});
 
+	test("quietNoMatch suppresses no-match warnings but keeps other diagnostics", async () => {
+		const registry = {
+			getAvailable: () => allModels,
+		} as unknown as Parameters<typeof resolveModelScopeWithDiagnostics>[1];
+
+		const quiet = await resolveModelScopeWithDiagnostics(["gpt-4o:invalid", "missing"], registry, {
+			quietNoMatch: true,
+		});
+		expect(quiet.diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["invalid-thinking-level"]);
+		expect(quiet.scopedModels.map((scoped) => scoped.model.id)).toEqual(["gpt-4o"]);
+
+		const loud = await resolveModelScopeWithDiagnostics(["gpt-4o:invalid", "missing"], registry);
+		expect(loud.diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["invalid-thinking-level", "no-match"]);
+	});
+
 	test("adds every provider for a pattern matching the same id on several providers, with a warning", async () => {
 		const registry = {
 			getAvailable: () => [

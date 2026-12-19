@@ -144,6 +144,7 @@ const MarkdownSettingsSchema = Type.Object({
 
 const WarningSettingsSchema = Type.Object({
 	anthropicExtraUsage: Type.Optional(Type.Boolean({ default: SETTINGS_DEFAULTS.warnings.anthropicExtraUsage })),
+	modelScope: Type.Optional(Type.Boolean({ default: SETTINGS_DEFAULTS.warnings.modelScope })),
 });
 
 const NoticeSettingsSchema = Type.Object({
